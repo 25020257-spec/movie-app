@@ -6,7 +6,7 @@ Demo: ( link Vercel sau khi deploy)
 
 Ảnh chụp màn hình
 ![Trang chủ](screenshots/home.png)
-![Trang chi tiết](screenshots/detail.png)
+![Trang chi tiết](screenshots/Detail.png)
 
 
 Tính năng hiện có
