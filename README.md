@@ -2,13 +2,12 @@ Movie-App
 
 Ứng dụng web khám phá phim, xây dựng bằng React. Dự án học tập và portfolio, lấy dữ liệu phim từ TMDB API.
 
-Demo: (thêm link Vercel sau khi deploy)
+Demo: ( link Vercel sau khi deploy)
 
 Ảnh chụp màn hình
 ![Trang chủ](screenshots/home.png)
 ![Trang chi tiết](screenshots/detail.png)
 
-(Thêm ảnh trang chủ và trang chi tiết vào thư mục screenshots/ rồi gắn vào đây)
 
 Tính năng hiện có
 Trang chủ hiển thị danh sách phim phổ biến dạng lưới: poster, tên phim, ngày phát hành, điểm đánh giá
