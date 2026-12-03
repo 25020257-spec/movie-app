@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 function MovieList({ data, loading, error }) {
 
     if (loading) return <p className="state">Đang tải...</p>;
@@ -9,19 +10,20 @@ function MovieList({ data, loading, error }) {
 
             <ul className="grid">
                 {data.results.map((p) => (
-                    <li key={p.id} className="card">
+                    <Link to={`/movie/${p.id}`} className="card" key={p.id}>
+
                         <img src={`https://image.tmdb.org/t/p/w500${p.poster_path}`} alt={p.title} />
                         <div className="card-body">
                             <h3 className="card-title">{p.title}</h3>
-
                             <p className="card-meta">{p.release_date}</p>
                             <span className="badge">⭐ {p.vote_average ? p.vote_average.toFixed(1) : "Chưa có"}</span>
 
                         </div>
-                    </li>
+
+                    </Link>
                 ))}
             </ul>
-        </div>
+        </div >
     );
 }
 
