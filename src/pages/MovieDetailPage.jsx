@@ -29,7 +29,7 @@ function MovieDetailPage() {
         : null;
     return (
         <div className="container">
-            <Link to={location.state?.from || "/"} className="btn btn-outline">← Quay lại</Link>
+            <Link to={location.state.from || "/"} className="btn btn-outline">← Quay lại</Link>
 
             {backdrop && <img className="detail-backdrop" src={backdrop} alt="" />}
 
