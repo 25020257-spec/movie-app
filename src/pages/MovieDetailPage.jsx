@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch.jsx";
 
 const IMG = "https://image.tmdb.org/t/p";
@@ -9,6 +9,8 @@ function formatRuntime(minutes) {
 }
 
 function MovieDetailPage() {
+    const location = useLocation();
+    console.log(location.state)
     const { id } = useParams();
     const key = import.meta.env.VITE_TMDB_KEY;
     const url = `https://api.themoviedb.org/3/movie/${id}?api_key=${key}`;
@@ -27,7 +29,7 @@ function MovieDetailPage() {
         : null;
     return (
         <div className="container">
-            <Link to="/" className="btn btn-outline">← Quay lại</Link>
+            <Link to={location.state?.from || "/"} className="btn btn-outline">← Quay lại</Link>
 
             {backdrop && <img className="detail-backdrop" src={backdrop} alt="" />}
 
@@ -56,7 +58,7 @@ function MovieDetailPage() {
                     <p>{movie.overview || "Chưa có mô tả."}</p>
                 </div>
             </div>
-        </div>
+        </div >
     );
 }
 
