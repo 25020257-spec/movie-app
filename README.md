@@ -18,27 +18,32 @@ Demo: ( link Vercel sau khi deploy)
 ### Phim yêu thích
 ![Phim yêu thích](screenshots/favorites.png)
 
+## Tính năng hiện có
 
--Tính năng hiện có
--Trang chủ hiển thị danh sách phim phổ biến dạng lưới: poster, tên phim, ngày phát hành, điểm đánh giá
--Trang chi tiết phim (/movie/:id): ảnh nền, poster, nội dung, thể loại, thời lượng, điểm
--Điều hướng bằng React Router, có trang 404 và thanh header dùng chung
--Xử lý đủ các trạng thái: đang tải, lỗi, không có dữ liệu
--Giao diện responsive, tự đổi sáng/tối theo cài đặt hệ thống
--Custom hook useFetch dùng chung cho các lần gọi API
--Tìm kiếm phim có debounce, từ khóa lưu trên URL (`/?q=batman`) nên F5 hoặc gửi link vẫn giữ kết quả
--Nút "Quay lại" ở trang chi tiết đưa về đúng kết quả tìm kiếm trước đó
+- Trang chủ hiển thị danh sách phim phổ biến dạng lưới: poster, tên phim, ngày phát hành, điểm đánh giá
+- Trang chi tiết phim (`/movie/:id`): ảnh nền, poster, nội dung, thể loại, thời lượng, điểm
+- Điều hướng bằng React Router, có trang 404 và thanh header dùng chung
+- Xử lý đủ các trạng thái: đang tải, lỗi, không có dữ liệu
+- Giao diện responsive, tự đổi sáng/tối theo cài đặt hệ thống
+- Custom hook `useFetch` dùng chung cho các lần gọi API
+- Tìm kiếm phim có debounce, từ khóa lưu trên URL (`/?q=batman`) nên F5 hoặc gửi link vẫn giữ kết quả
+- Nút "Quay lại" ở trang chi tiết đưa về đúng kết quả tìm kiếm trước đó
 - Phân trang: nút "Trang trước / Trang sau", hiển thị "Trang X / Y"; số trang và từ khóa tìm kiếm được lưu trên URL (`/?q=batman&p=2`) nên F5, nút Back/Forward hoặc gửi link vẫn giữ đúng kết quả
 - Đổi từ khóa tìm kiếm thì tự quay về trang 1
 - Phim yêu thích: bấm biểu tượng ♥ trên card hoặc trang chi tiết để thêm/bỏ; danh sách lưu bằng `localStorage` nên tải lại trang vẫn còn
 - Trang `/favorites` hiển thị các phim đã thích; mục "Yêu thích" trên header có số lượng
 - Hủy request cũ khi gõ tìm kiếm liên tiếp (`AbortController`) để kết quả cũ không ghi đè kết quả mới
-Công nghệ
--React, Vite
--React Router
--CSS thuần
--TMDB API
-Cấu trúc thư mục
+
+## Công nghệ
+
+- React, Vite
+- React Router
+- CSS thuần
+- TMDB API
+
+## Cấu trúc thư mục
+
+```
 src/
 ├── components/   # Header, MovieList, Pagination...
 ├── context/      # FavoritesContext (state phim yêu thích dùng chung)
@@ -46,31 +51,45 @@ src/
 ├── hooks/        # useFetch, useDebounce, useLocalStorage
 ├── App.jsx       # khai báo route
 └── main.jsx
-Cách chạy
--Cài thư viện:
--npm install
--Đăng ký API key miễn phí tại themoviedb.org (Settings, mục API), rồi tạo file .env ở thư mục gốc:
--VITE_TMDB_KEY=your_api_key_here
--Chạy ở chế độ phát triển:
--npm run dev
+```
+
+## Cách chạy
+
+1. Cài thư viện:
+
+   ```
+   npm install
+   ```
+
+2. Đăng ký API key miễn phí tại themoviedb.org (Settings, mục API), rồi tạo file `.env` ở thư mục gốc:
+
+   ```
+   VITE_TMDB_KEY=your_api_key_here
+   ```
+
+3. Chạy ở chế độ phát triển:
+
+   ```
+   npm run dev
+   ```
 
 File .env đã nằm trong .gitignore, không đưa key lên GitHub.
 
-Kế hoạch
-[X ] Tìm kiếm phim (có debounce)
-[X ] Phân trang hoặc nút "Tải thêm"
-[X ] Danh sách phim yêu thích (lưu bằng localStorage)
-[ ] Lọc theo thể loại
-[ ] Hủy request cũ khi gọi API liên tiếp
-[ ] Deploy lên Vercel
-Những gì mình học được
--Tách logic gọi API thành custom hook, dùng lại ở nhiều trang
--Dùng useEffect với dependency để gọi lại API khi đường dẫn đổi
--Định tuyến với React Router: route động /movie/:id, trang 404, Link và NavLink
--Quản lý biến môi trường với Vite (import.meta.env)
--Xử lý các trạng thái giao diện: loading, lỗi, rỗng
--Ghi nguồn
--Lưu trạng thái tìm kiếm trên URL bằng `useSearchParams`, khác với `useState`
+### Kế hoạch
+- [X ] Tìm kiếm phim (có debounce)
+- [X ] Phân trang hoặc nút "Tải thêm"
+- [X ] Danh sách phim yêu thích (lưu bằng localStorage)
+- [ ] Lọc theo thể loại
+- [ ] Hủy request cũ khi gọi API liên tiếp
+- [ ] Deploy lên Vercel
+### Những gì mình học được
+- Tách logic gọi API thành custom hook, dùng lại ở nhiều trang
+- Dùng useEffect với dependency để gọi lại API khi đường dẫn đổi
+- Định tuyến với React Router: route động /movie/:id, trang 404, Link và NavLink
+- Quản lý biến môi trường với Vite (import.meta.env)
+- Xử lý các trạng thái giao diện: loading, lỗi, rỗng
+- Ghi nguồn
+- Lưu trạng thái tìm kiếm trên URL bằng `useSearchParams`, khác với `useState`
 - Truyền thông tin giữa các trang bằng `state` của `Link` và đọc lại bằng `useLocation`
 - Dùng `replace: true` để gõ tìm kiếm không làm đầy lịch sử trình duyệt
 - Lưu trạng thái tìm kiếm và số trang trên URL bằng `useSearchParams` thay vì `useState`, để nút Back/Forward và F5 hoạt động đúng
