@@ -4,9 +4,19 @@ Movie-App
 
 Demo: ( link Vercel sau khi deploy)
 
-Ảnh chụp màn hình
+## Ảnh chụp màn hình
+
+### Trang chủ
 ![Trang chủ](screenshots/home.png)
-![Trang chi tiết](screenshots/Detail.png)
+
+### Phân trang
+![Phân trang](screenshots/pagination.png)
+
+### Chi tiết phim
+![Chi tiết phim](screenshots/Detail.png)
+
+### Phim yêu thích
+![Phim yêu thích](screenshots/favorites.png)
 
 
 -Tính năng hiện có
