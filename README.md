@@ -76,9 +76,9 @@ src/
 File .env đã nằm trong .gitignore, không đưa key lên GitHub.
 
 ### Kế hoạch
-- [X ] Tìm kiếm phim (có debounce)
-- [X ] Phân trang hoặc nút "Tải thêm"
-- [X ] Danh sách phim yêu thích (lưu bằng localStorage)
+- [X] Tìm kiếm phim (có debounce)
+- [X] Phân trang hoặc nút "Tải thêm"
+- [X] Danh sách phim yêu thích (lưu bằng localStorage)
 - [ ] Lọc theo thể loại
 - [ ] Hủy request cũ khi gọi API liên tiếp
 - [ ] Deploy lên Vercel
