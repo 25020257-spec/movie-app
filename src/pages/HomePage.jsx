@@ -30,7 +30,7 @@ function homePage() {
         <div className="search-bar">
             <input className="search-input" type="search" value={text} onChange={(event) => setText(event.target.value)} placeholder="🔍 Tìm kiếm tại đây"></input>
         </div>
-        <MovieList data={fetchValue.data} error={fetchValue.error} loading={fetchValue.loading} ></MovieList>
+        <MovieList data={fetchValue.data?.results || []} error={fetchValue.error} loading={fetchValue.loading} ></MovieList>
         <Pagination page={p} totalPages={fetchValue.data?.total_pages || 0} onChange={setPage}  ></Pagination>
     </>
     )

@@ -262,6 +262,7 @@ ul {
 }
 
 .detail {
+  position: relative;
   display: grid;
   grid-template-columns: 260px 1fr;
   gap: 24px;
@@ -274,6 +275,7 @@ ul {
 }
 
 .detail-info {
+
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -320,7 +322,33 @@ ul {
 }
 
 
+.card-poster {
+  position: relative;
+}
 
+.heart {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.heart:hover {
+  transform: scale(1.15);
+}
+
+.heart.active {
+  color: #ef4444;
+}
 
 @media (max-width: 600px) {
   .grid {

@@ -1,6 +1,6 @@
 import { Link, useParams, useLocation } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch.jsx";
-
+import { useFavorites } from "../context/FavoritesContext"
 const IMG = "https://image.tmdb.org/t/p";
 
 function formatRuntime(minutes) {
@@ -10,7 +10,7 @@ function formatRuntime(minutes) {
 
 function MovieDetailPage() {
     const location = useLocation();
-    console.log(location.state)
+    const { toggleFavorite, isFavorite } = useFavorites();
     const { id } = useParams();
     const key = import.meta.env.VITE_TMDB_KEY;
     const url = `https://api.themoviedb.org/3/movie/${id}?api_key=${key}`;
@@ -35,7 +35,9 @@ function MovieDetailPage() {
 
             <div className="detail">
                 <img className="detail-poster" src={poster} alt={movie.title} />
-
+                <button type="button" className={`heart ${isFavorite(movie.id) ? "active" : ""}`} onClick={() => toggleFavorite(movie)}>
+                    {isFavorite(movie.id) ? "♥" : "♡"}
+                </button>
                 <div className="detail-info">
                     <h1>{movie.title}</h1>
                     {movie.tagline && <p className="card-meta">{movie.tagline}</p>}
