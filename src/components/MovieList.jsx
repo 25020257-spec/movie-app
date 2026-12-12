@@ -1,10 +1,25 @@
 import { Link, useLocation } from "react-router-dom"
 import { useFavorites } from "../context/FavoritesContext"
-function MovieList({ data, loading, error }) {
-
-    if (loading) return <p className="state">Đang tải...</p>;
+import Pagination from "../components/Pagination.jsx";
+import SkeletonCard from './Skeleton';
+function MovieList({ data, loading, error, p, totalPages, onChange }) {
+    const FALLBACK = "/no-poster.png";
+    if (loading) {
+        return (
+            <div className="grid">
+                {Array.from({ length: 10 }, (_, i) => (
+                    <SkeletonCard key={i} />
+                ))}
+            </div>
+        );
+    }
     if (error) return <p className="state error">Lỗi: {error}</p>;
     if (!data || data.length === 0) return <p className="state">Không có bộ phim nào</p>;
+    function handleImgError(event) {
+        const img = event.currentTarget;
+        if (img.src.endsWith(FALLBACK)) return;
+        img.src = FALLBACK;
+    }
     const location = useLocation();
     const { toggleFavorite, isFavorite } = useFavorites();
     return (
@@ -13,7 +28,7 @@ function MovieList({ data, loading, error }) {
             <div className="grid">
                 {data.map((movie) => (
                     <Link to={`/movie/${movie.id}`} state={{ from: location.pathname + location.search }} className="card" key={movie.id}>
-                        <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt={movie.title} />
+                        <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt={movie.title} onError={handleImgError} />
                         <button
                             type="button"
                             className={`heart ${isFavorite(movie.id) ? "active" : ""}`}
@@ -35,7 +50,11 @@ function MovieList({ data, loading, error }) {
 
                     </Link>
                 ))}
+
+
             </div>
+            <Pagination page={p} totalPages={totalPages} onChange={onChange}  ></Pagination>
+
         </div >
     );
 }

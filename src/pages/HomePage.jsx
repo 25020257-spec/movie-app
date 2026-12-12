@@ -3,7 +3,6 @@ import MovieList from "../components/MovieList"
 import { useDebounce } from "../hooks/useDebounce"
 import { useState, useEffect } from "react"
 import { useSearchParams } from "react-router-dom"
-import Pagination from "../components/Pagination.jsx";
 function homePage() {
     const key = import.meta.env.VITE_TMDB_KEY;
     //sửa địa chỉ sau dấu ?
@@ -30,8 +29,7 @@ function homePage() {
         <div className="search-bar">
             <input className="search-input" type="search" value={text} onChange={(event) => setText(event.target.value)} placeholder="🔍 Tìm kiếm tại đây"></input>
         </div>
-        <MovieList data={fetchValue.data?.results || []} error={fetchValue.error} loading={fetchValue.loading} ></MovieList>
-        <Pagination page={p} totalPages={fetchValue.data?.total_pages || 0} onChange={setPage}  ></Pagination>
+        <MovieList data={fetchValue.data?.results || []} error={fetchValue.error} loading={fetchValue.loading} p={p} totalPages={Math.max(fetchValue.data?.total_pages || 1, p)} onChange={setPage} ></MovieList>
     </>
     )
 

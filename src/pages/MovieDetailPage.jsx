@@ -18,7 +18,7 @@ function MovieDetailPage() {
     const { data: movie, loading, error } = useFetch(url);
 
     if (loading) return <p className="state">Đang tải...</p>;
-    if (error) return <p className="state error">Lỗi: {error}</p>;
+    if (error) return <p className="state error"> {error}</p>;
     if (!movie) return <p className="state">Không tìm thấy phim</p>;
 
     const poster = movie.poster_path

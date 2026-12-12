@@ -17,7 +17,7 @@ function GenresPage() {
     return (
         <>
             <MovieList data={fetchValue.data?.results || []} error={fetchValue.error} loading={fetchValue.loading} ></MovieList>
-            <Pagination page={p} totalPages={fetchValue.data?.total_pages || 0} onChange={setPage}  ></Pagination >
+            <Pagination page={p} totalPages={fetchValue.data?.total_pages || 10} onChange={setPage}  ></Pagination >
         </>
 
     )

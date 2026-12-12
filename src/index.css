@@ -225,7 +225,6 @@ ul {
   color: var(--danger);
 }
 
-/* ===== Skeleton khi tải ===== */
 .skeleton {
   background: linear-gradient(90deg, var(--border) 25%, var(--surface) 50%, var(--border) 75%);
   background-size: 200% 100%;
@@ -401,6 +400,16 @@ ul {
 
 .dropdown-item:hover {
   color: #ffffff;
+}
+
+.skeleton-line {
+  height: 14px;
+  aspect-ratio: auto;
+  border-radius: 6px;
+}
+
+.skeleton-line.short {
+  width: 60%;
 }
 
 @media (max-width: 600px) {
