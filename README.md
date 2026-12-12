@@ -18,6 +18,12 @@ Demo: ( link Vercel sau khi deploy)
 ### Phim yêu thích
 ![Phim yêu thích](screenshots/favorites.png)
 
+### Lọc thể loại
+![Lọc thể loại](screenshots/genres.png)
+
+### Ảnh khung
+![Ảnh khung](screenshots/skeleton.png)
+
 ## Tính năng hiện có
 
 - Trang chủ hiển thị danh sách phim phổ biến dạng lưới: poster, tên phim, ngày phát hành, điểm đánh giá
@@ -33,6 +39,8 @@ Demo: ( link Vercel sau khi deploy)
 - Phim yêu thích: bấm biểu tượng ♥ trên card hoặc trang chi tiết để thêm/bỏ; danh sách lưu bằng `localStorage` nên tải lại trang vẫn còn
 - Trang `/favorites` hiển thị các phim đã thích; mục "Yêu thích" trên header có số lượng
 - Hủy request cũ khi gõ tìm kiếm liên tiếp (`AbortController`) để kết quả cũ không ghi đè kết quả mới
+- Lọc theo thể loại: bấm vào thể loại hiện ra bảng danh sách thể loại ,click vào để chuyển vào trang đấy
+- Trang khung: hiện khi đang load dữ liệu
 
 ## Công nghệ
 
@@ -79,8 +87,8 @@ File .env đã nằm trong .gitignore, không đưa key lên GitHub.
 - [X] Tìm kiếm phim (có debounce)
 - [X] Phân trang hoặc nút "Tải thêm"
 - [X] Danh sách phim yêu thích (lưu bằng localStorage)
-- [ ] Lọc theo thể loại
-- [ ] Hủy request cũ khi gọi API liên tiếp
+- [X] Lọc theo thể loại
+- [X] Hủy request cũ khi gọi API liên tiếp
 - [ ] Deploy lên Vercel
 ### Những gì mình học được
 - Tách logic gọi API thành custom hook, dùng lại ở nhiều trang
